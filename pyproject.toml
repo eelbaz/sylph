@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sylph-blackwell"
+version = "0.1.0"
+description = "Zero-spill Blackwell (sm_120a / sm_121a) CUDA kernel and zero-copy offloading vLLM plugin."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy>=1.26",
+]
+
+[project.entry-points."vllm.general_plugins"]
+sylph_blackwell = "sylph.vllm_plugin:register"
+
+[tool.setuptools.packages.find]
+include = ["sylph*"]
+
+[tool.setuptools.package-data]
+sylph = ["csrc/*.cu", "csrc/*.cpp", "csrc/*.cuh"]
